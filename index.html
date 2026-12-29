@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F5EFE4" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sankalpam" />
+  <meta name="description" content="Serene offline Telugu Sandhyavandanam &amp; Desha-Kala Sankalpam sanctuary with live Surya horizon arc, Own Home auto-residence, full-word Ashtadik compass, and enriched Krishna Yajurveda procedure with word-by-word meanings." />
+  <title>సంధ్యా సంకల్పం — Sandhyavandanam &amp; Sankalpam</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C65A11'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%23FFFBF5' stroke-width='2.4'/%3E%3Cg stroke='%23FFFBF5' stroke-width='2.2' stroke-linecap='round'%3E%3Cline x1='32' y1='10' x2='32' y2='16'/%3E%3Cline x1='32' y1='48' x2='32' y2='54'/%3E%3Cline x1='10' y1='32' x2='16' y2='32'/%3E%3Cline x1='48' y1='32' x2='54' y2='32'/%3E%3Cline x1='16.4' y1='16.4' x2='20.7' y2='20.7'/%3E%3Cline x1='43.3' y1='43.3' x2='47.6' y2='47.6'/%3E%3Cline x1='47.6' y1='16.4' x2='43.3' y2='20.7'/%3E%3Cline x1='20.7' y1='43.3' x2='16.4' y2='47.6'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-sandhya="pratah">
+  <div class="app-shell">
+    <!-- Serene Single-Row Sticky Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-left">
+          <button type="button" id="sandhyaMenuBtn" class="surya-menu-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sandhyaPopover" aria-label="Sandhya period and residence settings" title="Sandhya &amp; Residence">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6" />
+              <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <line x1="12" y1="2.8" x2="12" y2="5.4" />
+                <line x1="12" y1="18.6" x2="12" y2="21.2" />
+                <line x1="2.8" y1="12" x2="5.4" y2="12" />
+                <line x1="18.6" y1="12" x2="21.2" y2="12" />
+                <line x1="5.5" y1="5.5" x2="7.3" y2="7.3" />
+                <line x1="16.7" y1="16.7" x2="18.5" y2="18.5" />
+                <line x1="18.5" y1="5.5" x2="16.7" y2="7.3" />
+                <line x1="7.3" y1="16.7" x2="5.5" y2="18.5" />
+              </g>
+            </svg>
+            <svg class="ui-ico surya-caret" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+              <path d="m7 10 5 5 5-5" />
+            </svg>
+          </button>
+          <button type="button" id="openLocModalBtn" class="loc-pill" aria-label="Change city or location">
+            <svg class="ui-ico" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M12 21s-6.5-5.7-6.5-10.7a6.5 6.5 0 1 1 13 0C18.5 15.3 12 21 12 21Z" />
+              <circle cx="12" cy="10.2" r="2.4" />
+            </svg>
+            <span id="locPillName" class="loc-pill-name">Hyderabad</span>
+            <svg class="ui-ico caret-ico" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+              <path d="m7 10 5 5 5-5" />
+            </svg>
+          </button>
+          <button type="button" id="gpsBtn" class="icon-btn icon-btn-sm" aria-label="Detect GPS location" title="Detect current GPS location">
+            <svg class="ui-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <circle cx="12" cy="12" r="6.5" />
+              <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+              <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="tab-bar desktop-tabs" role="tablist" aria-label="Main Navigation">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="sankalpam">
+            <span>సంకల్పం</span><small>Sankalpam</small>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="procedure">
+            <span>విధానం</span><small>Vidhanam</small>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="rules">
+            <span>నియమాలు</span><small>Rules</small>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="profile">
+            <span>వివరాలు</span><small>Profile</small>
+          </button>
+        </nav>
+
+        <div class="header-controls">
+          <div class="script-switcher" role="group" aria-label="Script">
+            <button type="button" data-script="te" class="active">తె</button>
+            <button type="button" data-script="en">En</button>
+            <button type="button" data-script="sa">सं</button>
+          </div>
+          <button type="button" id="themeToggle" class="icon-btn icon-btn-sm" aria-label="Toggle sanctum theme" title="Toggle light / lamp-lit dark mode">
+            <span id="themeIcon" class="theme-ico-slot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Header Sun Menu Popover (direct sibling outside <header> so transform/backdrop-filter never clip it) -->
+    <div id="sandhyaPopover" class="surya-popover hidden" role="dialog" aria-label="Sandhya and Residence settings">
+      <div class="pop-header">
+        <h3 class="pop-title">సంధ్య &amp; నివాసం · Sandhya &amp; Residence</h3>
+        <button type="button" id="closeSandhyaPopoverBtn" class="icon-btn icon-btn-sm" aria-label="Close Sandhya menu">
+          <svg class="ui-ico" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="pop-field">
+        <div class="pop-label-row">
+          <label for="sandhyaSelect">సంధ్యా సమయం · Sandhya</label>
+          <span class="pop-badge-group">
+            <button type="button" id="resetSandhyaAutoBtn" class="pop-reset-link hidden">Reset Auto</button>
+            <span id="sandhyaAutoBadge" class="pop-badge">Auto</span>
+          </span>
+        </div>
+        <select id="sandhyaSelect" class="soft-select" aria-label="Sandhya period">
+          <option value="pratah">ప్రాతః · Morning</option>
+          <option value="madhyahnika">మాధ్యాహ్నిక · Noon</option>
+          <option value="sayam">సాయం · Evening</option>
+        </select>
+      </div>
+      <div class="pop-field">
+        <div class="pop-label-row">
+          <label for="residenceSelect">నివాస వాక్యం · Residence</label>
+          <span class="pop-badge-group">
+            <button type="button" id="resetResAutoBtn" class="pop-reset-link hidden">Reset Auto</button>
+            <span id="resAutoBadge" class="pop-badge">Auto</span>
+          </span>
+        </div>
+        <select id="residenceSelect" class="soft-select" aria-label="Residence clause">
+          <option value="travel">లక్ష్మీనివాస వసతిగృహే (Travel)</option>
+          <option value="own">స్వగృహే (Own Home)</option>
+          <option value="temple">క్షేత్ర సన్నిధౌ (Temple)</option>
+        </select>
+      </div>
+      <div class="pop-footer-row">
+        <p id="popoverAutoHint" class="pop-hint">Auto-detected from local time &amp; Own Home setting.</p>
+        <button type="button" id="openOwnHomeFromPopoverBtn" class="pop-manage-link">Own Home →</button>
+      </div>
+    </div>
+
+    <main class="app-main">
+      <!-- TAB 1: SANKALPAM (Minimal Soft Folio — Above the Fold) -->
+      <section id="tab-sankalpam" class="tab-panel active" role="tabpanel">
+        <div id="gpsStatus" class="status-toast hidden" role="status" title="Tap to dismiss"></div>
+
+        <!-- Contextual Before-Sunrise Alert (only appears between midnight and local sunrise) -->
+        <div id="beforeSunriseBanner" class="alert-banner hidden">
+          <div class="alert-title">
+            <svg class="ui-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path d="M3 17h18M6.5 17a5.5 5.5 0 0 1 11 0M12 5v3M5.6 8.6l2 2M18.4 8.6l-2 2" />
+            </svg>
+            <span>సూర్యోదయానికి ముందు (Before Local Sunrise)</span>
+          </div>
+          <p id="beforeSunriseText" class="alert-desc"></p>
+          <div id="beforeSunriseCompare" class="compare-grid"></div>
+        </div>
+
+        <!-- HERO #1: CLEAN MINIMAL SANKALPA CARD -->
+        <article class="sankalpam-hero">
+          <div class="hero-top-row">
+            <button type="button" id="heroContextChip" class="hero-context-chip" aria-label="Change Sandhya period or residence">
+              <span id="heroContextText">ప్రాతః · వసతిగృహే</span>
+              <svg class="ui-ico caret-ico" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+                <path d="m7 10 5 5 5-5" />
+              </svg>
+            </button>
+            <div class="view-toggle" role="group" aria-label="Recitation View">
+              <button type="button" id="viewQuickBtn" class="chip active">సంక్షిప్త</button>
+              <button type="button" id="viewFullBtn" class="chip">పూర్ణ</button>
+            </div>
+          </div>
+
+          <!-- CLEAN SURYA HORIZON ARC (with integrated clickable Date pill) -->
+          <div class="surya-arc-card">
+            <svg id="suryaArcSvg" viewBox="0 0 380 96" class="surya-arc-svg" role="img" aria-label="Solar horizon arc showing current time and date between sunrise, noon, and sunset"></svg>
+          </div>
+
+          <div id="prayaschittaPill" class="prayaschitta-pill hidden"></div>
+
+          <!-- DEFAULT VIEW: సంక్షిప్త (Desha + Kala Key Highlighted Words) -->
+          <div id="sankalpamQuickView" class="sankshipta-stage"></div>
+
+          <!-- SECONDARY VIEW: పూర్ణ (Full Verbatim Sankalpam) -->
+          <div id="sankalpamFullView" class="recitation-box hidden"></div>
+
+          <!-- Quiet Folio Footer: Horizon Times & Text/Copy Controls -->
+          <div class="hero-footer">
+            <div class="sun-mini-line">
+              <span>సూర్యోదయం: <strong id="sunriseMini" class="tabular">--:--</strong></span>
+              <span class="dot-sep" aria-hidden="true">·</span>
+              <span>సూర్యాస్తమయం: <strong id="sunsetMini" class="tabular">--:--</strong></span>
+            </div>
+            <div class="hero-actions">
+              <button type="button" id="fontDownBtn" class="chip chip-quiet" aria-label="Decrease text size">A-</button>
+              <button type="button" id="fontUpBtn" class="chip chip-quiet" aria-label="Increase text size">A+</button>
+              <button type="button" id="copySankalpamBtn" class="btn btn-primary btn-sm">Copy</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Secondary Collapsible Drawer: Date, Time & Custom Desha -->
+        <details id="timePlannerDetails" class="surface-section quiet-drawer">
+          <summary id="timePlannerSummary" class="drawer-summary">
+            <span class="drawer-title-group">
+              <svg class="ui-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 7.5v4.8l3.2 1.8" />
+              </svg>
+              <span id="timeSummaryText">Live · Change date, time or custom Desha</span>
+            </span>
+            <svg class="ui-ico drawer-caret" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="m7 10 5 5 5-5" />
+            </svg>
+          </summary>
+          <div class="drawer-body">
+            <div class="drawer-grid">
+              <label class="field">
+                <span>Date</span>
+                <input type="date" id="dateInput" aria-label="Date" />
+              </label>
+              <label class="field">
+                <span>Local Time</span>
+                <input type="time" id="timeInput" aria-label="Local time" />
+              </label>
+              <button type="button" id="nowBtn" class="btn btn-secondary btn-sm drawer-now-btn">Reset Live Now</button>
+            </div>
+            <div class="override-block">
+              <label for="customOverrideInput">Custom Desha Override (optional)</label>
+              <div class="override-row">
+                <input type="text" id="customOverrideInput" placeholder="Leave empty for automatic sacred landmarks" />
+                <button type="button" id="applyOverrideBtn" class="btn btn-secondary btn-sm">Apply</button>
+                <button type="button" id="clearOverrideBtn" class="btn btn-ghost btn-sm">Reset</button>
+              </div>
+            </div>
+            <p class="auto-hint" id="travelHint"></p>
+          </div>
+        </details>
+
+        <!-- Carved Sandstone Vastu Ashtadik Surya Compass (Full Words!) -->
+        <article class="surface-section compass-card">
+          <div class="card-header compact">
+            <div>
+              <h3>భౌగోళిక దిశ · Ashtadik Compass</h3>
+              <p class="card-sub" id="compassSubtitle">Srisailam Ashtadik Axis</p>
+            </div>
+            <span class="loc-badge" id="locBadge">VERIFIED</span>
+          </div>
+          <div class="compass-wrap">
+            <div class="compass-dial-frame">
+              <svg id="compassSvg" viewBox="0 0 440 360" class="compass-svg-full" role="img" aria-label="Vastu Ashtadik sacred landmark direction compass with full words"></svg>
+            </div>
+            <div class="compass-meta">
+              <div class="meta-row"><span>Reference</span><strong id="compRef">Srisailam (శ్రీశైలం)</strong></div>
+              <div class="meta-row"><span>Bearing &amp; Distance</span><strong id="compBearing" class="tabular">--</strong></div>
+              <div class="meta-row"><span>Rivers / Coast</span><strong id="compRivers">--</strong></div>
+              <p class="compass-note" id="compNotes"></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Today's Telugu Panchangam Reference Strip -->
+        <article class="surface-section">
+          <div class="card-header compact">
+            <div>
+              <h3>నేటి తెలుగు చాంద్రమాన పంచాంగం</h3>
+              <p class="card-sub" id="panchangamSubtitle">Drik Ganita · Amanta · Local Sunrise</p>
+            </div>
+          </div>
+          <div id="panchangamGrid" class="panchangam-grid"></div>
+        </article>
+      </section>
+
+      <!-- TAB 2: PROCEDURE (ENRICHED WITH BHAVARTHA & PADARTHA) -->
+      <section id="tab-procedure" class="tab-panel" role="tabpanel">
+        <div class="surface-section proc-header-card">
+          <div class="proc-header-top">
+            <div>
+              <h2>కృష్ణ యజుర్వేద (తైత్తిరీయ) సంధ్యావందనము</h2>
+              <p class="card-sub">20 steps &amp; Dhyanam with word-by-word meanings (పదార్థం) and mantra essence (భావార్థం)</p>
+            </div>
+            <div class="segmented compact-seg" role="group" aria-label="Procedure Sandhya">
+              <button type="button" data-sandhya="pratah" class="seg-btn active">ప్రాతః</button>
+              <button type="button" data-sandhya="madhyahnika" class="seg-btn">మాధ్యాహ్నిక</button>
+              <button type="button" data-sandhya="sayam" class="seg-btn">సాయం</button>
+            </div>
+          </div>
+          <div class="proc-toggles">
+            <label class="toggle-pill"><input type="checkbox" id="showMeaningsToggle" checked /> భావార్థం &amp; పదార్థం (Meanings)</label>
+            <label class="toggle-pill"><input type="checkbox" id="showTranslitToggle" checked /> IAST English</label>
+            <div class="proc-toggle-actions">
+              <button type="button" id="expandAllBtn" class="chip">Expand All</button>
+              <button type="button" id="collapseAllBtn" class="chip">Collapse All</button>
+            </div>
+          </div>
+          <div id="stepJumpStrip" class="jump-strip" aria-label="Jump to step"></div>
+        </div>
+        <div id="procedureList" class="procedure-list"></div>
+      </section>
+
+      <!-- TAB 3: RULES -->
+      <section id="tab-rules" class="tab-panel" role="tabpanel">
+        <div class="surface-section section-intro">
+          <h2>దేశకాల సంకల్ప నియమాలు</h2>
+          <p class="card-sub">Sacred geography, residence clause, and Telugu Amanta Panchangam rationale</p>
+        </div>
+        <div id="rulesList" class="rules-list"></div>
+      </section>
+
+      <!-- TAB 4: PROFILE & SETTINGS -->
+      <section id="tab-profile" class="tab-panel" role="tabpanel">
+        <div class="two-col-grid">
+          <article class="surface-section form-card">
+            <h2>స్వగృహం · Own Home (Auto-Residence)</h2>
+            <p class="card-sub">Save your 1 Own Home. When you are there, residence switches to <strong>స్వగృహే</strong>; at your rented residence or elsewhere it switches to <strong>లక్ష్మీనివాస వసతిగృహే</strong>.</p>
+            <div class="own-home-status" id="ownHomeStatusBox">Not set — defaults to లక్ష్మీనివాస వసతిగృహే</div>
+            <div class="own-home-actions">
+              <button type="button" id="saveCurrentSpotHomeBtn" class="btn btn-primary btn-sm">Save Current Location as Own Home</button>
+              <button type="button" id="clearOwnHomeBtn" class="btn btn-ghost btn-sm">Clear</button>
+            </div>
+            <label class="field">
+              <span>Or pick Own Home City (±25 km radius)</span>
+              <select id="homeCitySelect"></select>
+            </label>
+            <button type="button" id="saveCityHomeBtn" class="btn btn-secondary btn-sm">Set Selected City as Own Home</button>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="autoGpsToggle" checked />
+              <span>Automatically detect current GPS location on launch</span>
+            </label>
+          </article>
+
+          <article class="surface-section form-card">
+            <h2>సంప్రదాయం &amp; సెట్టింగ్స్ (Tradition)</h2>
+            <p class="card-sub">Calendar edge-cases &amp; overseas Sankalpam convention</p>
+
+            <label class="field">
+              <span>Before-Sunrise Rule (సూర్యోదయానికి ముందు)</span>
+              <select id="beforeSunriseSelect">
+                <option value="live">Smartha / Madhva — Live Tithi, prev Vasara</option>
+                <option value="lastSunrise">Sri Vaishnava — Prev sunrise Tithi &amp; Vasara</option>
+                <option value="upcomingSunrise">Printed Panchangam — Coming dawn day</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Outside India Convention (విదేశాలలో)</span>
+              <select id="abroadModeSelect">
+                <option value="saptadvipa">Sapta-Dvipa (Krauncha / Shalmali / Shaka / Kusha)</option>
+                <option value="jambudvipa">Universal Jambudvipa (Meru bearing + Continent/City)</option>
+              </select>
+            </label>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="includeNakshatraToggle" />
+              <span>Recite explicit Nakshatra, Yoga &amp; Karana names (instead of శుభనక్షత్రే)</span>
+            </label>
+
+            <div class="info-box">
+              <strong>Offline Privacy</strong>
+              <p>All Panchangam math, 137 city landmarks, and the enriched 20-step Sandhyavandanam procedure run 100% locally in your browser.</p>
+            </div>
+          </article>
+        </div>
+
+        <article class="surface-section form-card">
+          <h2>వ్యక్తిగత వివరాలు (Personal Profile)</h2>
+          <p class="card-sub">Inserted automatically into full Sankalpam &amp; Step 20 Abhivadanam</p>
+
+          <label class="field">
+            <span>Gotra Preset (త్వరిత ఎంపిక)</span>
+            <select id="gotraPresetSelect">
+              <option value="">-- Choose common Gotra / Pravara --</option>
+            </select>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Gotra (Telugu)</span>
+              <input type="text" id="profGotraTe" placeholder="ఉదా: భారద్వాజ" />
+            </label>
+            <label class="field">
+              <span>Gotra (English)</span>
+              <input type="text" id="profGotraEn" placeholder="e.g. Bharadwaja" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Pravara / Rishis (Telugu)</span>
+            <input type="text" id="profPravaraTe" placeholder="ఉదా: ఆంగీరస బార్హస్పత్య భారద్వాజ త్రయార్షేయ" />
+          </label>
+          <label class="field">
+            <span>Pravara / Rishis (English)</span>
+            <input type="text" id="profPravaraEn" placeholder="e.g. Angirasa Barhaspatya Bharadwaja Trayarsheya" />
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Your Name (Telugu)</span>
+              <input type="text" id="profNameTe" placeholder="ఉదా: రామకృష్ణ" />
+            </label>
+            <label class="field">
+              <span>Your Name (English)</span>
+              <input type="text" id="profNameEn" placeholder="e.g. Ramakrishna" />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Sutra (Telugu)</span>
+              <input type="text" id="profSutraTe" placeholder="ఆపస్తంబ" />
+            </label>
+            <label class="field">
+              <span>Sutra (English)</span>
+              <input type="text" id="profSutraEn" placeholder="Apastamba" />
+            </label>
+          </div>
+
+          <div>
+            <button type="button" id="saveProfileBtn" class="btn btn-primary">Save Profile</button>
+            <span id="profileSavedMsg" class="saved-msg hidden">Saved!</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Frosted Mobile Bottom Navigation Bar (< 768px) -->
+    <nav class="mobile-bottom-nav" role="tablist" aria-label="Mobile Navigation">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="sankalpam">
+        <svg class="ui-ico nav-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.5v2.8M12 18.7v2.8M2.5 12h2.8M18.7 12h2.8M5.3 5.3l2 2M16.7 16.7l2 2M18.7 5.3l-2 2M7.3 16.7l-2 2" />
+        </svg>
+        <span class="nav-lbl">సంకల్పం</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="procedure">
+        <svg class="ui-ico nav-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M4 6.5c2.4-1.2 5.2-1.2 8 0 2.8-1.2 5.6-1.2 8 0v12c-2.4-1.2-5.2-1.2-8 0-2.8-1.2-5.6-1.2-8 0z" />
+          <path d="M12 6.5v12" />
+        </svg>
+        <span class="nav-lbl">విధానం</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="rules">
+        <svg class="ui-ico nav-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4z" />
+        </svg>
+        <span class="nav-lbl">నియమాలు</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="profile">
+        <svg class="ui-ico nav-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M4 10.5 12 4l8 6.5" />
+          <path d="M6.5 9.8V19h11V9.8" />
+          <path d="M10 19v-4.5a2 2 0 1 1 4 0V19" />
+        </svg>
+        <span class="nav-lbl">వివరాలు</span>
+      </button>
+    </nav>
+
+    <!-- Location Picker Modal -->
+    <div id="locModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="locModalTitle">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 id="locModalTitle">Select Location (నగరం / క్షేత్రం)</h3>
+          <button type="button" id="closeLocModalBtn" class="icon-btn icon-btn-sm" aria-label="Close">
+            <svg class="ui-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-quick-home">
+          <button type="button" id="modalSetOwnHomeBtn" class="btn btn-secondary btn-sm">
+            <svg class="ui-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path d="M4 10.5 12 4l8 6.5" />
+              <path d="M6.5 9.8V19h11V9.8" />
+            </svg>
+            <span>Save Current Location as Own Home</span>
+          </button>
+        </div>
+
+        <div class="modal-search">
+          <input type="search" id="locSearchInput" placeholder="Search city in English or Telugu (e.g. Hyderabad, Kashi, Dallas)..." />
+          <div class="filter-pills" id="locFilterPills">
+            <button type="button" class="chip active" data-group="all">All (137)</button>
+            <button type="button" class="chip" data-group="telugu">Telugu States</button>
+            <button type="button" class="chip" data-group="kshetra">Kshetras</button>
+            <button type="button" class="chip" data-group="india">India</button>
+            <button type="button" class="chip" data-group="international">International</button>
+          </div>
+        </div>
+
+        <div class="modal-online-row">
+          <button type="button" id="onlineSearchBtn" class="btn btn-secondary btn-sm">
+            Search any town worldwide (online)
+          </button>
+          <span id="onlineSearchStatus" class="muted small"></span>
+        </div>
+        <div id="onlineResults" class="city-list hidden"></div>
+
+        <div id="curatedCityList" class="city-list"></div>
+
+        <details class="custom-coord-box">
+          <summary>Enter exact Coordinates (Lat / Lon)</summary>
+          <div class="coord-form">
+            <input type="number" step="0.0001" id="customLatInput" placeholder="Latitude (e.g. 17.0575)" />
+            <input type="number" step="0.0001" id="customLonInput" placeholder="Longitude (e.g. 79.2684)" />
+            <input type="text" id="customNameInput" placeholder="Place name (optional)" />
+            <button type="button" id="applyCoordBtn" class="btn btn-primary btn-sm">Use Coordinates</button>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <p>Krishna Yajurveda (Taittiriya) Telugu Smartha tradition · K C Das Trust reference · Offline Drik Ganita Engine</p>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
